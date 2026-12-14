@@ -15,6 +15,7 @@ package uptime
 
 import (
 	"context"
+	"strconv"
 	"time"
 
 	"github.com/Velocidex/ordereddict"
@@ -48,9 +49,14 @@ func (UptimeFunction) Call(
 		return vfilter.Null{}
 	}
 
-	// GetTickCount64 has no failure return; the second return value is
-	// intentionally ignored because this API does not set last-error.
-	uptimeMillis, _, _ := getTickCount64.Call()
+	// GetTickCount64 has no failure return. On 32-bit Windows the
+	// 64-bit result is split across the two return values.
+	low, high, _ := getTickCount64.Call()
+	uptimeMillis := uint64(low)
+	if strconv.IntSize == 32 {
+		uptimeMillis |= uint64(uint32(high)) << 32
+	}
+
 	uptime := time.Duration(uptimeMillis) * time.Millisecond
 	bootTime := time.Now().UTC().Add(-uptime)
 
