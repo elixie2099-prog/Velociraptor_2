@@ -24,4 +24,5 @@ import (
 	_ "www.velocidex.com/golang/velociraptor/vql/windows/process"
 	_ "www.velocidex.com/golang/velociraptor/vql/windows/registry"
 	_ "www.velocidex.com/golang/velociraptor/vql/windows/wmi"
+	_ "www.velocidex.com/golang/velociraptor/vql/windows/uptime"
 )
