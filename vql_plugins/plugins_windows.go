@@ -23,6 +23,6 @@ import (
 	_ "www.velocidex.com/golang/velociraptor/vql/windows/filesystems"
 	_ "www.velocidex.com/golang/velociraptor/vql/windows/process"
 	_ "www.velocidex.com/golang/velociraptor/vql/windows/registry"
-	_ "www.velocidex.com/golang/velociraptor/vql/windows/uptime"
+	_ "www.velocidex.com/golang/velociraptor/custom/vql_plugins"
 	_ "www.velocidex.com/golang/velociraptor/vql/windows/wmi"
 )
