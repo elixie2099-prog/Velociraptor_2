@@ -21,12 +21,13 @@ import (
 	"www.velocidex.com/golang/vfilter"
 )
 
-// LastBootFunction returns the estimated last boot time as a raw Unix
-// timestamp in milliseconds (milliseconds since 1970-01-01 UTC).
+// LastBootFunction returns the start time of the current Windows kernel
+// session as a raw Unix timestamp in milliseconds (since 1970-01-01 UTC).
 //
 // GetTickCount64 is the only uptime source used. It includes sleep and
-// hibernation time, so subtracting it from the current UTC clock gives
-// the estimated wall-clock boot timestamp.
+// hibernation time. With Fast Startup, Windows can preserve the kernel
+// session across shutdown, so this value is the kernel-session start time,
+// not necessarily the time of the most recent power-on transition.
 type LastBootFunction struct{}
 
 func (LastBootFunction) Call(
@@ -65,7 +66,7 @@ func (LastBootFunction) Info(
 	typeMap *vfilter.TypeMap) *vfilter.FunctionInfo {
 	return &vfilter.FunctionInfo{
 		Name: "windows_last_boot_ms",
-		Doc:  "Returns the estimated Windows boot time as a raw Unix timestamp in milliseconds.",
+		Doc:  "Returns the current Windows kernel-session start time as a raw Unix timestamp in milliseconds.",
 		Metadata: vql_subsystem.VQLMetadata().
 			Permissions(acls.MACHINE_STATE).Build(),
 	}
