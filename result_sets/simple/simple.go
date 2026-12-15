@@ -174,8 +174,11 @@ func (self *ResultSetWriterImpl) WriteCompressedJSONL(
 	}
 
 	// This is not reasonable - just reject it.
+	// Convert the int size before comparing so this also builds on 32-bit
+	// Windows, where int cannot represent the 1 TiB MAX_FILE_SIZE constant.
 	if byte_offset > constants.MAX_FILE_SIZE ||
-		uncompressed_size > constants.MAX_FILE_SIZE {
+		uncompressed_size < 0 ||
+		uint64(uncompressed_size) > constants.MAX_FILE_SIZE {
 		return utils.MemoryError
 	}
 
