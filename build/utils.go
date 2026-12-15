@@ -35,8 +35,9 @@ var (
 	package_url_windows_amd64 = ToolchainDesc{
 		Download: "https://github.com/mstorsjo/llvm-mingw/releases/download/20260908/llvm-mingw-20260908-ucrt-i686.zip",
 		_GCC: map[string]string{
+			"windows/386":     "llvm-mingw-20260908-ucrt-i686/bin/i686-w64-mingw32-clang",
+			"windows/amd64":   "llvm-mingw-20260908-ucrt-i686/bin/x86_64-w64-mingw32-clang",
 			"windows/armv7":   "llvm-mingw-20260908-ucrt-i686/bin/armv7-w64-mingw32-clang",
-			"windows/amd64":   "llvm-mingw-20260908-ucrt-i686/bin/i686-w64-mingw32-clang",
 			"windows/aarch64": "llvm-mingw-20260908-ucrt-i686/bin/aarch64-w64-mingw32-clang",
 		},
 	}
